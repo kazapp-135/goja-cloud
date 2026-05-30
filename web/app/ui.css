@@ -1,0 +1,400 @@
+/* GOJA CLOUD UI (dark / Eva-ish baseline) */
+:root{
+  --bg:#060606;
+  --bg2:#0c0c0c;
+  --fg:rgba(240,240,240,.92);
+  --muted:rgba(220,220,220,.65);
+  --line:rgba(255,255,255,.14);
+
+  --eva:#f2b000;
+  --eva2:rgba(242,176,0,.85);
+
+  --safeTop: env(safe-area-inset-top, 0px);
+  --safeBottom: env(safe-area-inset-bottom, 0px);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background: radial-gradient(1200px 600px at 20% 0%, #141414 0%, var(--bg) 55%, #000 100%);
+  color:var(--fg);
+  font-family: "Noto Serif JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a{ color:inherit; text-decoration:none; }
+button,input{ font:inherit; }
+
+.app{
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  padding-bottom: calc(18px + var(--safeBottom));
+}
+
+.topbar{
+  padding: calc(14px + var(--safeTop)) 18px 10px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  white-space: nowrap;
+  flex-shrink: 0;   /* ← これ重要 */
+}
+
+.brand .jp{
+  font-weight:900;
+  font-size:26px;
+  letter-spacing:.08em;
+  white-space: nowrap;
+  flex-shrink: 0;   /* ← これ重要 */
+}
+.brand .en{
+  margin-top:6px;
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.26em;
+  font-weight:700;
+  color: var(--eva2);
+  font-size:14px;
+  white-space: nowrap;
+  flex-shrink: 0;   /* ← これ重要 */
+}
+
+.clock{
+  font-family: "Orbitron", system-ui, sans-serif;
+  letter-spacing: .18em;
+  font-size: 10px;
+  color: rgba(220,220,220,.55);
+  white-space: nowrap;
+  flex-shrink: 0;   /* ← これ重要 */
+}
+
+.main{
+  flex:1;
+  padding: 6px 18px 96px;
+}
+
+.sectionTitle{
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.28em;
+  font-weight:900;
+  color: rgba(220,220,220,.55);
+  margin: 6px 0 10px;
+  font-size: 12px;
+}
+
+.card{
+  position:relative;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+
+.frame{
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  border: 2px solid rgba(242,176,0,.65);
+  pointer-events:none;
+}
+
+.pad{ padding:16px; }
+
+.hr{
+  border-top:1px solid rgba(255,255,255,.12);
+}
+
+.dock{
+  position:fixed;
+  left:0; right:0;
+  bottom:0;
+  padding: 10px 18px calc(10px + var(--safeBottom));
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.65) 35%, rgba(0,0,0,.88));
+  backdrop-filter: blur(8px);
+}
+
+.dockBtn{
+  height:54px;
+  border-radius: 18px;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.35);
+  color: rgba(240,240,240,.9);
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.22em;
+  font-weight:800;
+}
+
+.btn{
+  border-radius: 16px;
+  border:1px solid rgba(255,255,255,.16);
+  background: rgba(0,0,0,.35);
+  color: rgba(240,240,240,.92);
+  padding: 12px 14px;
+  font-family: "Noto Serif JP", system-ui, sans-serif;
+  font-weight:900;
+  letter-spacing:.06em;
+}
+.btn.small{ padding: 9px 12px; border-radius: 14px; }
+.btn.ghost{ background: rgba(0,0,0,.18); }
+.btn.primary{
+  border-color: rgba(242,176,0,.55);
+  box-shadow: 0 0 0 2px rgba(242,176,0,.12) inset;
+}
+
+.btn.danger{
+  border-color: rgba(255,70,70,.55);
+  box-shadow: 0 0 0 2px rgba(255,70,70,.12) inset;
+  color: rgba(255,200,200,.95);          /* ←追加：文字色 */
+  background: rgba(0,0,0,.35);           /* ←追加：背景を固定 */
+}
+
+
+.field{
+  -webkit-appearance: none;
+  appearance: none;
+
+  width:100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+
+  background-color: rgba(0,0,0,.45);   /* ← 明示的に黒 */
+  color: rgba(240,240,240,.95);
+
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+
+
+.field::placeholder{ color: rgba(220,220,220,.35); }
+
+.row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+}
+
+/* delete button (home) */
+.albumDelBtn{
+  font-size:10px;
+  letter-spacing:.10em;
+  padding: 3px 4px;
+  border-radius: 14px;
+}
+
+
+/* Home */
+.mapCard{ height: 280px; }
+.mapWrap{ height: 280px; }
+#map{ height:100%; width:100%; border-radius:22px; }
+
+.albumList{
+  margin-top: 14px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.albumRow{
+  padding: 14px;
+}
+.albumRowInner{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:10px;
+}
+.albumRow .name{
+  font-weight:900;
+  letter-spacing:.06em;
+  font-size:14px;
+}
+.albumRow .meta{
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.22em;
+  font-size:9px;
+  color: var(--muted);
+  white-space:nowrap;
+}
+.dots{
+  display: none;
+}
+
+/* Album */
+.subbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom: 6px;
+}
+.subbar .title{
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.22em;
+  font-weight:900;
+}
+.pills{ display:flex; align-items:center; gap:10px; }
+.pill{
+  padding: 8px 10px;
+  border-radius: 999px;
+  border:1px solid rgba(255,255,255,.14);
+  background: rgba(0,0,0,.25);
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.18em;
+  font-size:11px;
+  color: rgba(220,220,220,.75);
+}
+
+.mediaGrid{
+  display:grid;
+  grid-template-columns: 1fr; /* 1列 */
+  gap: 12px;
+}
+.mediaItem{
+  position:relative;
+  border-radius: 18px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.25);
+  height: 240px;
+}
+.mediaItem img, .mediaItem video{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+}
+.badge{
+  position:absolute;
+  left:12px;
+  top:12px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.16);
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.18em;
+  font-size:10px;
+}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding: 18px;
+  background: rgba(0,0,0,.72);
+  z-index: 60;
+}
+.modal.show{ display:flex; }
+.modalCard{
+  width:min(520px, 100%);
+  border-radius: 22px;
+  overflow:hidden;
+  background: rgba(10,10,10,.92);
+  border:2px solid rgba(242,176,0,.55);
+  box-shadow: 0 14px 40px rgba(0,0,0,.6);
+}
+.modalHead{ padding: 14px 16px 10px; }
+.modalHead .t1{
+  font-family: Orbitron, system-ui, sans-serif;
+  letter-spacing:.18em;
+  font-weight:900;
+}
+.modalHead .t2{
+  margin-top:6px;
+  color: rgba(220,220,220,.65);
+  font-size:12px;
+}
+.modalBody{ padding: 0 16px 14px; color: rgba(240,240,240,.9); line-height:1.6; white-space:pre-wrap; }
+.modalFoot{
+  padding: 12px 16px 16px;
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+}
+
+/* Viewer (snap) */
+.viewer{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.92);
+  z-index: 55;
+  display:none;
+  flex-direction:column;
+  padding: calc(10px + var(--safeTop)) 12px calc(10px + var(--safeBottom));
+}
+.viewer.show{ display:flex; }
+.viewerTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding: 6px 2px 10px;
+}
+.viewerTitle{
+  font-family:Orbitron,system-ui,sans-serif;
+  letter-spacing:.18em;
+  font-size:12px;
+  color:rgba(220,220,220,.7);
+}
+.viewerRail{
+  flex:1;
+  overflow-x:auto;
+  overflow-y:hidden;
+  display:flex;
+  gap:0;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.35);
+}
+.viewerSlide{
+  min-width:100%;
+  scroll-snap-align:start;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.viewerSlide img,
+.viewerSlide video,
+.viewerSlide iframe{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border:0;
+}
+
+
+/* Home album delete button */
+.albumDelBtn{
+  -webkit-appearance: none;     /* iOSの白ボタン化を殺す */
+  appearance: none;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0,0,0,.18);  /* 黒系で固定 */
+  border: 1px solid rgba(255,70,70,.45);
+  box-shadow: 0 0 0 2px rgba(255,70,70,.10) inset;
+  color: rgba(255,180,180,.95);
+
+  padding: 9px 10px;
+  border-radius: 16px;
+
+  font-family: "Noto Serif JP", system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: .12em;
+  font-size: 12px;
+
+  width: 72px;                 /* home.js と揃える（消したいなら消してOK） */
+  min-width: 72px;
+  height: auto;
+}
