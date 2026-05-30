@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ごじゃクラウド V1.0</title>
+
+  <!-- PWA / iOS -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ごじゃクラウド" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" sizes="32x32" href="web/favicon-32.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Leaflet (Map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- UI CSS -->
+  <link rel="stylesheet" href="web/app/ui.css?v=12" />
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="jp">ごじゃクラウド</div>
+        <div class="en">GOJA CLOUD</div>
+      </div>
+      <div class="clock" id="clock">----</div>
+    </header>
+
+    <main class="main">
+      <section id="root"></section>
+    </main>
+
+    <nav class="dock" id="dock">
+      <button class="dockBtn" data-go="#home">HOME</button>
+      <button class="dockBtn" data-go="#trash">GOMIBAKO</button>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <div class="t1" id="modalTitle">確認</div>
+        <div class="t2" id="modalSub">—</div>
+      </div>
+      <div class="modalBody" id="modalBody">—</div>
+      <div class="modalFoot">
+        <button class="btn small ghost" id="modalCancel">やめる</button>
+        <button class="btn small danger" id="modalOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Viewer（アルバム内で使用） -->
+  <div class="viewer" id="viewer" aria-hidden="true">
+    <div class="viewerTop">
+      <div class="viewerTitle" id="viewerTitle">—</div>
+      <button class="btn small ghost" id="viewerClose">閉じる</button>
+    </div>
+    <div class="viewerRail" id="viewerRail"></div>
+    <div class="viewerBottom" id="viewerBottom"></div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Entry -->
+  <script type="module" src="web/app/app.js"></script>
+
+  <!-- 保険：モジュール読み込み失敗時だけ表示 -->
+  <script>
+    window.addEventListener('error', function (e) {
+      try {
+        const root = document.getElementById('root');
+        if (!root) return;
+        if (root.children && root.children.length) return;
+
+        const msg = (e && e.message) ? e.message : String(e);
+
+        root.innerHTML = `
+          <div class="sectionTitle">ERR</div>
+          <div class="card" style="margin-top:10px;">
+            <div class="frame"></div>
+            <div style="padding:16px;">
+              <div style="font-family:Orbitron,system-ui,sans-serif;letter-spacing:.18em;font-weight:900;">
+                IMPORT ERROR
+              </div>
+              <div style="margin-top:10px;color:rgba(242,176,0,.95);white-space:pre-wrap;line-height:1.6;">
+                ${msg.replace(/[&<>"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]))}
+              </div>
+            </div>
+          </div>
+        `;
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
